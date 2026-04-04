@@ -234,7 +234,7 @@ def main():
 
     args = parser.parse_args()
 
-    # Validate CIDR
+# Validate CIDR
     try:
         network = ipaddress.ip_network(args.cidr, strict=False)
     except ValueError as e:
