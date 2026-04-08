@@ -6,7 +6,7 @@ Outputs results to the terminal and writes a timestamped CSV report.
 
 Usage
 -----
-    python scanner.py 192.168.1.0/24
+    python scanner.py 192.168.1.0/24 (Add your IPv4 range here)
     python scanner.py 192.168.1.0/24 --ports 22 80 443 3306
     python scanner.py 192.168.1.0/24 --timeout 1.0 --workers 200 --output reports/
 """
