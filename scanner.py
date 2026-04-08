@@ -4,6 +4,8 @@ network-scanner/scanner.py
 Scans a CIDR range for live hosts, open ports, and service banners.
 Outputs results to the terminal and writes a timestamped CSV report.
 
+no cap this thing will sniff out every device on your network fr fr
+
 Usage
 -----
     python scanner.py 192.168.1.0/24
@@ -195,9 +197,9 @@ def write_csv(results: list[dict], output_dir: str) -> str:
 
 def print_banner():
     # if this doesn't look cool in your terminal we can't be friends
-    print(f"\n{Fore.CYAN}{'─' * 58}")
-    print(f"  Network Scanner  •  python scanner.py <CIDR>")
-    print(f"{'─' * 58}{Style.RESET_ALL}\n")
+    # one print() so Windows CMD can't sneak \r weirdness between lines
+    sep = "─" * 58
+    print(f"\n{Fore.CYAN}{sep}\n  Network Scanner  •  python scanner.py <CIDR>\n{sep}{Style.RESET_ALL}\n")
 
 
 def print_host_result(host: dict):
@@ -292,12 +294,16 @@ def main():
     # main loop -- sequential per host, chaotic (threaded) per port. balanced, as all things should be.
     for i, host_ip in enumerate(hosts, 1):
         ip_str = str(host_ip)
-        print(f"  Scanning {ip_str:<18} [{i}/{len(hosts)}]\r", end="", flush=True)
+        # Windows CMD needs a full-width clear or old text bleeds through -- not the vibe
+        progress = f"  Scanning {ip_str:<18} [{i}/{len(hosts)}]"
+        print(f"{progress:<60}", end="\r", flush=True)
         host_result = scan_host(ip_str, args.ports, args.timeout, args.workers)
         if host_result:
-            print(" " * 50 + "\r", end="")  # yeet the progress line
+            print(" " * 60, end="\r")  # nuke the progress line completely before printing results
             print_host_result(host_result)
             results.append(host_result)
+
+    print(" " * 60, end="\r")  # clear whatever progress line is left when done
 
     elapsed = time.time() - start
     csv_path = write_csv(results, args.output)
