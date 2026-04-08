@@ -8,13 +8,13 @@ Saves results to a timestamped CSV report.
 
 ## Features
 
-- **Threaded port scanning** — up to N concurrent connections per host (default 100)
-- **Service identification** — maps port numbers to known service names (SSH, HTTP, MySQL, etc.)
-- **Banner grabbing** — sends an HTTP probe and reads the first line of the response
-- **Reverse DNS** — resolves hostnames for live hosts
-- **CSV output** — one row per open port, timestamped filename, saved to `./reports/`
-- **Colour-coded terminal output** — green for live hosts, cyan for banners
-- **No root required** — pure TCP connect scan, no raw sockets or ICMP
+- **Threaded port scanning** - up to N concurrent connections per host (default 100)
+- **Service identification** - maps port numbers to known service names (SSH, HTTP, MySQL, etc.)
+- **Banner grabbing** - sends an HTTP probe and reads the first line of the response
+- **Reverse DNS** - resolves hostnames for live hosts
+- **CSV output** - one row per open port, timestamped filename, saved to `./reports/`
+- **Colour-coded terminal output** - green for live hosts, cyan for banners
+- **No root required** - pure TCP connect scan, no raw sockets or ICMP
 
 ---
 
@@ -104,7 +104,7 @@ ip_address,hostname,port,service,banner
 ## Notes for interviewers / portfolio
 
 - The scanner uses `concurrent.futures.ThreadPoolExecutor` for per-host parallelism
-- Port scan is a **TCP connect scan** — no elevated privileges needed
+- Port scan is a **TCP connect scan**, no elevated privileges needed
 - Banner grabbing is opportunistic: it sends an HTTP HEAD probe and captures the first response line
 - Hostname resolution uses `socket.gethostbyaddr()` (reverse DNS)
 - The `DEFAULT_PORTS` list in `scanner.py` mirrors the ports in nmap's top-30 list
