@@ -3,12 +3,9 @@ network-scanner/scanner.py
 --------------------------
 Scans a CIDR range for live hosts, open ports, and service banners.
 Outputs results to the terminal and writes a timestamped CSV report.
-
-no cap this thing will sniff out every device on your network fr fr
-
 Usage
 -----
-    python scanner.py 192.168.1.0/24
+    python scanner.py 192.168.1.0/24 (You can add your own IPv4 CIDR range here)
     python scanner.py 192.168.1.0/24 --ports 22 80 443 3306
     python scanner.py 192.168.1.0/24 --timeout 1.0 --workers 200 --output reports/
 """
